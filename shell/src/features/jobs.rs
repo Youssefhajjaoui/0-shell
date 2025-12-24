@@ -1,8 +1,6 @@
-use std::{collections::HashMap, os::unix::process};
+use std::collections::HashMap;
 
 use nix::unistd::Pid;
-
-use crate::error::ShellError;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum JobStatus {
@@ -52,7 +50,7 @@ impl ProcessInfo {
 //[id][prev or current] [status]  [command]
 // [1] 8287
 impl JobStatus {
-    pub fn printStatus(&self, job: Job) {
+    pub fn print_status(&self, job: Job) {
         let mut prev_or_next = String::new();
 
         if job.prev_job {
@@ -262,7 +260,7 @@ impl Jobs {
                 // println!("yeeeeeeessss   {:?}", process.status);
                 // Update overall job status based on all processes
                 job.update_overall_status();
-                job.status.printStatus(job.clone());
+                job.status.print_status(job.clone());
 
                 return job.all_processes_finished();
             } else {
@@ -281,7 +279,7 @@ impl Jobs {
     pub fn update_job_status(&mut self, pid: nix::unistd::Pid, status: JobStatus) {
         if let Some(job) = self.jobs.get_mut(&pid) {
             job.status = status;
-            job.status.printStatus(job.clone());
+            job.status.print_status(job.clone());
         }
     }
 

@@ -112,7 +112,7 @@ impl<'a> Executor<'a> {
                                 }
                             }
                         }
-                        CommandResult::Builtin(n) => {
+                        CommandResult::Builtin(_n) => {
                             // Builtin commands are executed immediately
                             // In a real pipeline, builtins should also fork, but this is a simplification
                         }

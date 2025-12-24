@@ -7,7 +7,6 @@ use crate::exec::get_command_type;
 use crate::executorr::run_commande::run_commande;
 use crate::expansion::expand_and_split;
 use crate::features::jobs;
-use crate::features::jobs::JobStatus;
 use crate::lexer::types::Word;
 use crate::redirection::setup_redirections_ownedfds;
 use crate::types::Redirect;

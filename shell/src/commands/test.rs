@@ -17,7 +17,7 @@ impl Test {
         Self { args, is_bracket }
     }
 
-    fn parse_args(&self) -> Result<TestArgs, ShellError> {
+    fn parse_args(&self) -> Result<TestArgs<'_>, ShellError> {
         let args = if self.is_bracket {
             if self.args.is_empty() {
                 return Err(ShellError::Exec("[ : needs closing ]".to_string()));

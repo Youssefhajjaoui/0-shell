@@ -1,14 +1,13 @@
-use crate::ShellCommand;
 use crate::error::ShellError;
-use crate::features::jobs::{Job, JobStatus};
-use nix::sys::signal::{Signal, kill};
+use crate::ShellCommand;
+use nix::sys::signal::{kill, Signal};
 use nix::unistd::Pid;
 
 pub struct Kill {
     args: Vec<String>,
 }
 
-enum ArgKind {
+pub enum ArgKind {
     Pid(i32),
     JobId(u32),
 }

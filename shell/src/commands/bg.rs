@@ -1,7 +1,6 @@
-use crate::features::jobs::JobStatus;
 use crate::{ShellCommand, error::ShellError};
 use nix::{
-    sys::signal::{Signal, signal},
+    sys::signal::Signal,
     unistd::Pid,
 };
 pub struct Bg {
@@ -46,7 +45,7 @@ impl ShellCommand for Bg {
         };
         let gid = job.pgid;
         // Send SIGCONT to the process group to continue it in the background
-        if let Err(err) = nix::sys::signal::killpg(gid, Signal::SIGCONT) {
+        if let Err(_err) = nix::sys::signal::killpg(gid, Signal::SIGCONT) {
             return Err(ShellError::Exec(String::from("bg: failed to send SIGCONT")));
         }
         env.jobs

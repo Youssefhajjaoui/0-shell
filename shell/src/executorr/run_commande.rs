@@ -12,7 +12,7 @@ use nix::unistd::{ForkResult, Pid, close, dup, dup2, execve, fork};
 use std::collections::HashMap;
 use std::env;
 use std::ffi::{CStr, CString};
-use std::os::unix::io::{AsRawFd, FromRawFd, OwnedFd};
+use std::os::unix::io::{AsRawFd, OwnedFd};
 use std::vec;
 
 fn execute_external_with_fork(

@@ -1,7 +1,6 @@
 use crate::error::ShellError;
 use crate::features::jobs::JobStatus;
 use crate::{ShellCommand, envirement::ShellEnv};
-use nix::unistd::Pid;
 
 pub struct Jobs {
     pub args: Vec<String>,
@@ -24,7 +23,7 @@ impl ShellCommand for Jobs {
         }
 
         // Use the order vector to maintain job creation order
-        for (job_index, &pgid) in env.jobs.order.iter().enumerate() {
+        for (_job_index, &pgid) in env.jobs.order.iter().enumerate() {
             if let Some(job) = env.jobs.jobs.get(&pgid) {
                 // --- Apply filtering flags ---
                 if self.has_flag("-r") && job.status != JobStatus::Running {
@@ -79,7 +78,7 @@ impl ShellCommand for Jobs {
 
                             // Optionally show individual processes in pipeline
                             if self.has_flag("-v") || self.has_flag("--verbose") {
-                                for (i, process) in job.processes.iter().enumerate() {
+                                for (_i, process) in job.processes.iter().enumerate() {
                                     let proc_status = match process.status {
                                         crate::features::jobs::ProcessStatus::Running => "Running",
                                         crate::features::jobs::ProcessStatus::Stopped => "Stopped",

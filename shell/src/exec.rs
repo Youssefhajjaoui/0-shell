@@ -81,7 +81,7 @@ pub fn execute_with_background(
                             cmd.expand(env) + " " + &merged.expand(env),
                         );
                         env.jobs.add_job(new_job.clone());
-                        new_job.status.printStatus(new_job.clone());
+                        new_job.status.print_status(new_job.clone());
                         Ok(0)
                     }
                 }
@@ -176,7 +176,7 @@ pub fn execute_with_background(
                                 }
                             }
                         }
-                        CommandResult::Builtin(n) => {
+                        CommandResult::Builtin(_n) => {
                             // Builtin commands are executed immediately
                             // In a real pipeline, builtins should also fork, but this is a simplification
                         }
@@ -618,7 +618,7 @@ pub fn build_command(
     args: Vec<String>,
     opts: Vec<String>,
     stdout: Option<OwnedFd>,
-    shellenv: ShellEnv,
+    _shellenv: ShellEnv,
 ) -> Option<Box<dyn ShellCommand>> {
     match cmd.as_str() {
         "echo" => Some(Box::new(Echo::new(args, stdout))),

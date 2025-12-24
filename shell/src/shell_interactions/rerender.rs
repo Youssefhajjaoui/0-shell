@@ -3,7 +3,6 @@ use crate::events_handler::Shell;
 use crate::shell_interactions::utils::prompt_len;
 use crate::shell_interactions::utils::*;
 use std::{self};
-use termion::cursor::Goto;
 use termion::raw::RawTerminal;
 use termion::{clear, cursor};
 use unicode_width::UnicodeWidthStr;

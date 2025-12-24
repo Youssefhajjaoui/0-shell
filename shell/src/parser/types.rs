@@ -294,7 +294,7 @@ impl AstNode {
             AstNode::Until { condition, body } => 
                 format!("until {}; do {}; done", condition.to_text(env), body.to_text(env)),
 
-            AstNode::For { var, values, body } => {
+            AstNode::For { var: _, values: _, body: _ } => {
                 // let vals = values.iter().reduce(|w1, w2| {
                 //     return w1.expand(env);
                 // });

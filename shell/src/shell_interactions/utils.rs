@@ -1,8 +1,6 @@
 use crate::Parser;
 use crate::envirement::ShellEnv;
-use crate::error::ShellError;
-use crate::exec::execute;
-use crate::executor::{self, Executor};
+use crate::executor::Executor;
 use crate::lexer::tokenize::Tokenizer;
 use std::io::*;
 use termion::raw::RawTerminal;

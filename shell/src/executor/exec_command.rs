@@ -42,7 +42,7 @@ impl<'a> Executor<'a> {
                             cmd.expand(self.env) + " " + &merged.expand(self.env),
                         );
                         self.env.jobs.add_job(new_job.clone());
-                        new_job.status.printStatus(new_job.clone());
+                        new_job.status.print_status(new_job.clone());
                         return Ok(0);
                     }
                 }
